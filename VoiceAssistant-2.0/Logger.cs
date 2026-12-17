@@ -17,7 +17,17 @@ public static class Logger
         
         var time = DateTime.Now.ToString("HH:mm:ss");
         var output = $"{time} {level}: {message}\n";
-        Console.Write(output);
+
+        if (level == LogLevel.Error)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.Error.Write(output);
+            Console.ResetColor();
+        }
+        else
+        {
+            Console.Write(output);
+        }
 
         var date = DateTime.Today.ToString("dd-MM-yyyy", System.Globalization.CultureInfo.InvariantCulture);
         var logPath = Path.Combine(LogFolderPath, $"{date}.txt");
