@@ -15,19 +15,19 @@ public static class Logger
             Directory.CreateDirectory(LogFolderPath);
         }
         
-        var time = DateTime.Now.ToString("HH:mm:ss");
+        var time = DateTime.Now.ToString("HH:mm:ss.fff");
         var output = $"{time} {level}: {message}\n";
 
-        if (level == LogLevel.Error)
-        {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.Error.Write(output);
-            Console.ResetColor();
-        }
-        else
-        {
-            Console.Write(output);
-        }
+        // if (level == LogLevel.Error)
+        // {
+        //     Console.ForegroundColor = ConsoleColor.Red;
+        //     Console.Error.Write(output);
+        //     Console.ResetColor();
+        // }
+        // else
+        // {
+        //     Console.Write(output);
+        // }
 
         var date = DateTime.Today.ToString("dd-MM-yyyy", System.Globalization.CultureInfo.InvariantCulture);
         var logPath = Path.Combine(LogFolderPath, $"{date}.txt");
@@ -48,6 +48,12 @@ public static class Logger
     {
         Log(LogLevel.Error, message);
     }
+    
+    // public static void Error(Exception exception)
+    // {
+    //     Log(LogLevel.Error, exception.Message);
+    //     throw exception;
+    // }
     
     public static void Debug(string message)
     {
