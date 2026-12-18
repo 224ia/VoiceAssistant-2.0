@@ -9,12 +9,10 @@ public class ConsoleInput : IInputProvider
         Console.OutputEncoding = Encoding.UTF8;
     }
     
-    public bool CheckInput(Func<string, Task> callback)
+    public async Task<string?> CheckInput(CancellationToken ct = default)
     {
         Console.Write("> ");
-        var input = Console.ReadLine();
-        if (string.IsNullOrWhiteSpace(input)) return false;
-        callback.Invoke(input);
-        return true;
+        var input = await Task.Run(Console.ReadLine, ct);
+        return string.IsNullOrWhiteSpace(input) ? null : input;
     }
 }

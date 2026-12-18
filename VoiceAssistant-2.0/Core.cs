@@ -2,37 +2,33 @@
 
 namespace VoiceAssistant_2._0;
 
-public class Core(IInputProvider inputProvider, string model)
+public class Core(IInputProvider inputProvider, IChatClient chat)
 {
-    private const string BeforeInput = """
-                                       Your task is to write a cmd command for the request. You return only the command, nothing else
-                                       The request: {0}
-                                       """;
+    private const string FirstMessage = """
+                                        You are a helpful assistant. Answer briefly.
+                                        Your task is to write a cmd command for the request. You return only the command, nothing else
+                                        """;
 
-    private readonly IChatClient _chat = LlmFactory.Create(model);
     private readonly List<ChatMessage> _history = [];
     
-    public void Start()
+    public async Task Start()
     {
-        Logger.IsDebug = true;
-        
-        _history.Add(new ChatMessage(ChatRole.System, "You are a helpful assistant. Answer briefly."));
+        _history.Add(new ChatMessage(ChatRole.System, FirstMessage));
 
         while (true)
         {
-            var result = inputProvider.CheckInput(async s => await ProcessInput(s));
-            if (!result) break;
+            var input = await inputProvider.CheckInput();
+            if (input is null) break;
+            await ProcessInput(input);
         }
     }
 
     private async Task ProcessInput(string input)
     {
-        input = string.Format(BeforeInput, input);
-    
         _history.Add(new ChatMessage(ChatRole.User, input));
         Logger.Info($"User: {input}");
 
-        var response = await _chat.GetResponseAsync(_history);
+        var response = await chat.GetResponseAsync(_history);
         Logger.Info($"Assistant: {response.Text}");
         Console.WriteLine(response.Text);
 

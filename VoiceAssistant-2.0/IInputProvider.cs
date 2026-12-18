@@ -2,5 +2,5 @@
 
 public interface IInputProvider
 {
-    public bool CheckInput(Func<string, Task> callback);
+    public Task<string?> CheckInput(CancellationToken ct = default);
 }
