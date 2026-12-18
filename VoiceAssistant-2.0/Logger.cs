@@ -16,7 +16,7 @@ public static class Logger
         }
         
         var time = DateTime.Now.ToString("HH:mm:ss.fff");
-        var output = $"{time} {level}: {message}\n";
+        var output = $"[{time}] [{level}]: {message}\n";
 
         // if (level == LogLevel.Error)
         // {

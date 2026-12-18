@@ -19,6 +19,7 @@ public static class LlmFactory
             new ApiKeyCredential(apiKey),
             new OpenAIClientOptions { Endpoint = new Uri("https://api.groq.com/openai/v1") });
 
+        Logger.Info("LLM Client created");
         return client.GetChatClient(model).AsIChatClient();
     }
 }
